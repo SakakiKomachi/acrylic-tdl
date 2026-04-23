@@ -4,16 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acrylic To-Do | Smart Planner</title>
+
+    <link rel="icon" type="image/png" href="{{ asset('Noir-Server-favicon.png') }}">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     <style>
-        /* Background gradien halus ala iOS/Samsung */
         body {
             background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
             background-attachment: fixed;
             min-height: 100vh;
         }
-        /* Efek tambahan untuk scrollbar agar tetap minimalis */
         ::-webkit-scrollbar {
             width: 6px;
         }
