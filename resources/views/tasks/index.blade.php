@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noir Server | To Do List</title>
 
-    <link rel="icon" type="image/png" href="{{ asset('Noir-Server-favicon.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('noir-server-favicon.png') }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
