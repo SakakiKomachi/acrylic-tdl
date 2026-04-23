@@ -13,7 +13,7 @@ class TaskController extends Controller
         $today = Carbon::today();
         $tomorrow = Carbon::tomorrow();
 
-        $todayTasks = Task::whereDate('due_date', $today)->get();
+        $todayTasks = Task::whereDate('due_date', '<=', $today)->where('status', '!=', 'completed')->get();
         $tomorrowTasks = Task::whereDate('due_date', $tomorrow)->get();
         $completedTasks = Task::where('status', 'completed')->latest()->get();
 
