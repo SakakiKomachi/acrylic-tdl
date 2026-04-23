@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acrylic To-Do | Smart Planner</title>
+    <title>Noir Server | To Do List</title>
 
     <link rel="icon" type="image/png" href="{{ asset('Noir-Server-favicon.png') }}">
 
@@ -157,7 +157,7 @@
                         <div class="bg-white/40 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex justify-between items-center opacity-75 hover:opacity-100 transition-all">
                              <div class="flex-1">
                                 <h3 class="font-bold text-gray-400 line-through decoration-2 decoration-gray-400/50">{{ $task->title }}</h3>
-                                <p class="text-[10px] text-gray-400 mt-1">Done: {{ $task->updated_at->diffForHumans() }}</p>
+                                <p class="text-[10px] text-green-500 font-bold mt-1">✓ Finished: {{ $task->updated_at->format('d M Y, H:i') }}</p>
                             </div>
                             <div class="flex items-center gap-2">
                                 <form action="{{ route('tasks.update', $task) }}" method="POST">
