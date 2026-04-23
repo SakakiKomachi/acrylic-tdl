@@ -157,7 +157,7 @@
                         <div class="bg-white/40 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex justify-between items-center opacity-75 hover:opacity-100 transition-all">
                              <div class="flex-1">
                                 <h3 class="font-bold text-gray-400 line-through decoration-2 decoration-gray-400/50">{{ $task->title }}</h3>
-                                <p class="text-[10px] text-green-500 font-bold mt-1">✓ Finished: {{ $task->updated_at->format('d M Y, H:i') }}</p>
+                                <p class="text-[10px] text-green-500 font-bold mt-1">✓ Finished: {{ $task->updated_at->format('d M Y, h:i a') }}</p>
                             </div>
                             <div class="flex items-center gap-2">
                                 <form action="{{ route('tasks.update', $task) }}" method="POST">
