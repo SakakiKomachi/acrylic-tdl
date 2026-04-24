@@ -236,10 +236,22 @@
 
                 <div class="space-y-4 max-h-[50vh] overflow-y-auto pr-2 custom-scrollbar">
                     @forelse($notes as $note)
-                        <div class="bg-white/50 backdrop-blur-md border border-white/30 rounded-2xl p-5 transition-all hover:bg-white/70 group">
+                        <div class="backdrop-blur-md border rounded-2xl p-5 transition-all hover:bg-white/70 group
+                            {{ $note->is_pinned ? 'bg-blue-50/50 border-blue-300/50 shadow-md' : 'bg-white/50 border-white/30' }}">
+                            
                             <p class="text-sm text-gray-700 leading-relaxed">{{ $note->content }}</p>
+                            
                             <div class="mt-4 flex justify-between items-center border-t border-gray-200/50 pt-3">
-                                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">{{ $note->created_at->diffForHumans() }}</span>
+                                <div class="flex items-center gap-3">
+                                    <form action="{{ route('notes.pin', $note) }}" method="POST">
+                                        @csrf @method('PATCH')
+                                        <button type="submit" class="transition-all hover:scale-110 {{ $note->is_pinned ? 'text-blue-500' : 'text-gray-300 hover:text-blue-400' }}" title="Toggle Pin">
+                                            📌
+                                        </button>
+                                    </form>
+                                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">{{ $note->created_at->diffForHumans() }}</span>
+                                </div>
+
                                 <form action="{{ route('notes.destroy', $note) }}" method="POST">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="text-rose-300 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all">

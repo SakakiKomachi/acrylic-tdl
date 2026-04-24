@@ -28,7 +28,7 @@ class TaskController extends Controller
         $completedTasks = Task::whereIn('status', ['completed', 'incomplete'])
                           ->latest('updated_at')
                           ->get();
-        $notes = Note::latest()->get();
+        $notes = Note::orderBy('is_pinned', 'desc')->latest()->get();
 
         return view('tasks.index', compact('todayTasks', 'upcomingTasks', 'tomorrowTasks', 'completedTasks', 'notes'));
     }
@@ -65,5 +65,10 @@ public function destroyNote(Note $note)
 {
     $note->delete();
     return redirect()->back();
+}
+
+public function togglePin(Note $note) {
+    $note->update(['is_pinned' => !$note->is_pinned]);
+    return back();
 }
 }
