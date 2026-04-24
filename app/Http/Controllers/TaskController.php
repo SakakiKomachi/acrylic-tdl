@@ -13,11 +13,21 @@ class TaskController extends Controller
         $today = Carbon::today();
         $tomorrow = Carbon::tomorrow();
 
-        $todayTasks = Task::whereDate('due_date', '<=', $today)->where('status', '!=', 'completed')->get();
-        $tomorrowTasks = Task::whereDate('due_date', $tomorrow)->where('status', '!=', 'completed')->get();
+        $todayTasks = Task::whereDate('due_date', '<=', $today)
+                      ->where('status', 'ongoing')
+                      ->get();
 
-        $upcomingTasks = Task::whereDate('due_date', '>', $tomorrow)->where('status', '!=', 'completed')->orderBy('due_date', 'asc')->get();
-        $completedTasks = Task::where('status', 'completed')->latest()->get();
+    $tomorrowTasks = Task::whereDate('due_date', $tomorrow)
+                         ->where('status', 'ongoing')
+                         ->get();
+
+    $upcomingTasks = Task::whereDate('due_date', '>', $tomorrow)
+                          ->where('status', 'ongoing')
+                          ->orderBy('due_date', 'asc')
+                          ->get();
+        $completedTasks = Task::whereIn('status', ['completed', 'incomplete'])
+                          ->latest('updated_at')
+                          ->get();
         $notes = Note::latest()->get();
 
         return view('tasks.index', compact('todayTasks', 'upcomingTasks', 'tomorrowTasks', 'completedTasks', 'notes'));

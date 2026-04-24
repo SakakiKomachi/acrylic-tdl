@@ -68,7 +68,7 @@
                 </form>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8">
+            <div class="grid md:grid-cols-2 gap-8 items-start">
                 <div class="bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[2.5rem] p-7">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-2xl font-bold text-gray-700">Today</h2>
@@ -181,24 +181,39 @@
                 @else
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         @foreach($completedTasks as $task)
-                            <div class="bg-white/40 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex justify-between items-center opacity-75 hover:opacity-100 transition-all">
-                                <div class="flex-1">
-                                    <h3 class="font-bold text-gray-400 line-through decoration-2 decoration-gray-400/50">{{ $task->title }}</h3>
-                                   <p class="text-[10px] text-green-500 font-bold mt-1">✓ Finished: {{ $task->updated_at->format('d M Y, h:i a') }}</p>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <form action="{{ route('tasks.update', $task) }}" method="POST">
-                                        @csrf @method('PUT')
-                                        <input type="hidden" name="status" value="incomplete">
-                                        <button type="submit" class="text-blue-400 hover:text-blue-600 text-lg">↺</button>
-                                    </form>
-                                    <form action="{{ route('tasks.destroy', $task) }}" method="POST">
-                                        @csrf @method('DELETE')
-                                        <button type="submit" class="text-rose-300 hover:text-rose-500 font-bold">✕</button>
-                                    </form>
-                                </div>
-                            </div>
-                        @endforeach
+    <div class="bg-white/40 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex justify-between items-center opacity-75 hover:opacity-100 transition-all">
+        <div class="flex-1">
+            <h3 class="font-bold @if($task->status == 'completed') text-gray-400 line-through decoration-gray-400/50 @else text-rose-400/80 @endif">
+                {{ $task->title }}
+            </h3>
+            
+            <p class="text-[10px] font-bold mt-1">
+               @if($task->status == 'completed')
+    <span class="text-green-500">
+        ✓ Finished: {{ $task->updated_at->format('d M Y h:i A') }}
+    </span>
+@else
+    <span class="text-rose-500">
+        ✕ Incomplete: {{ $task->updated_at->format('d M Y h:i A') }}
+    </span>
+@endif
+            </p>
+        </div>
+        
+        <div class="flex items-center gap-2">
+            <form action="{{ route('tasks.update', $task) }}" method="POST">
+                @csrf @method('PUT')
+                <input type="hidden" name="status" value="ongoing">
+                <button type="submit" title="Restore to Ongoing" class="text-blue-400 hover:text-blue-600 text-lg">↺</button>
+            </form>
+            
+            <form action="{{ route('tasks.destroy', $task) }}" method="POST">
+                @csrf @method('DELETE')
+                <button type="submit" class="text-rose-300 hover:text-rose-500 font-bold">✕</button>
+            </form>
+        </div>
+    </div>
+@endforeach
                     </div>
                 @endif
             </div>
