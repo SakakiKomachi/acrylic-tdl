@@ -140,36 +140,39 @@
                 </div>
 
                 <div class="mt-8">
-    <h2 class="text-2xl font-bold text-gray-700 mb-4 flex items-center gap-3">
-        <span>📅</span> Upcoming Tasks
-    </h2>
-    @if($upcomingTasks->isEmpty())
-        <p class="text-gray-400 italic text-sm">No long-term plans. Just taking it easy for now! 🌴</p>
-    @else
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            @foreach($upcomingTasks as $task)
-                <div class="bg-white/40 backdrop-blur-md border border-white/30 rounded-3xl p-5 flex justify-between items-center transition-all hover:bg-white/60">
-                    <div>
-                        <h3 class="font-bold text-gray-800">{{ $task->title }}</h3>
-                        <p class="text-[10px] text-blue-600 font-black mt-1 uppercase tracking-widest">
-                            Due: {{ \Carbon\Carbon::parse($task->due_date)->format('d M Y') }}
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <form action="{{ route('tasks.update', $task) }}" method="POST">
-                            @csrf @method('PUT')
-                            <select name="status" onchange="this.form.submit()" class="text-[10px] font-black uppercase px-3 py-1.5 rounded-full border border-white/50 bg-white/50 cursor-pointer">
-                                <option value="incomplete">Incomplete</option>
-                                <option value="ongoing">Ongoing</option>
-                                <option value="completed">Completed</option>
-                            </select>
-                        </form>
-                    </div>
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4 flex items-center gap-3">
+                        <span>📅</span> Upcoming Tasks
+                    </h2>
+                    @if($upcomingTasks->isEmpty())
+                        <p class="text-gray-400 italic text-sm">No long-term plans. Just taking it easy for now! 🌴</p>
+                    @else
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            @foreach($upcomingTasks as $task)
+                                <div class="bg-white/40 backdrop-blur-md border border-white/30 rounded-3xl p-5 flex flex-col gap-4 transition-all hover:bg-white/60">
+                                    
+                                    <div>
+                                        <h3 class="font-bold text-gray-800 leading-snug">{{ $task->title }}</h3>
+                                        <p class="text-[10px] text-blue-600 font-black mt-2 uppercase tracking-widest">
+                                            Due: {{ \Carbon\Carbon::parse($task->due_date)->format('d M Y') }}
+                                        </p>
+                                    </div>
+                                    
+                                    <div class="flex justify-end">
+                                        <form action="{{ route('tasks.update', $task) }}" method="POST">
+                                            @csrf @method('PUT')
+                                            <select name="status" onchange="this.form.submit()" class="text-[10px] font-black uppercase px-3 py-1.5 rounded-full border border-white/50 bg-white/50 cursor-pointer focus:outline-none">
+                                                <option value="incomplete">Incomplete</option>
+                                                <option value="ongoing">Ongoing</option>
+                                                <option value="completed">Completed</option>
+                                            </select>
+                                        </form>
+                                    </div>
+                                    
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
-            @endforeach
-        </div>
-    @endif
-</div>
             </div>
 
             <div class="bg-white/20 backdrop-blur-lg border border-white/30 shadow-2xl rounded-[2.5rem] p-8">
